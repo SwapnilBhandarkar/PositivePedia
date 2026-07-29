@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PositivePedia - Daily Motivation</title>
+  
+  <!-- Premium Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@300;400;500;600&family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="newtab.css">
+</head>
+<body>
+
+  <!-- Dynamic Animated Background Canvas/Container -->
+  <div id="bg-container" class="bg-gradient-midnight"></div>
+  
+  <!-- Glassmorphic Overlay for Visual Depth -->
+  <div class="background-overlay"></div>
+
+  <!-- Main Viewport Layout -->
+  <main class="viewport-layout">
+    
+    <!-- Central Content Area -->
+    <div class="content-center">
+      <div id="quote-card" class="quote-card animate-fade-in">
+        <div class="quote-header">
+          <span id="quote-genre" class="genre-badge">Motivation</span>
+        </div>
+        <div class="quote-body">
+          <p id="quote-text" class="quote-text font-serif">"The only way to do great work is to love what you do."</p>
+          <p id="quote-author" class="quote-author">— Steve Jobs</p>
+        </div>
+        
+        <!-- Interactive Controls Bar -->
+        <div class="controls-bar">
+          <!-- Copy to Clipboard -->
+          <button id="btn-copy" class="icon-button" title="Copy to Clipboard">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span class="tooltip">Copy</span>
+          </button>
+          
+          <!-- Save to Favorites -->
+          <button id="btn-favorite" class="icon-button" title="Add to Favorites">
+            <svg id="svg-heart" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+            </svg>
+            <span class="tooltip">Favorite</span>
+          </button>
+          
+          <!-- Fetch Next Quote -->
+          <button id="btn-next" class="icon-button next-button" title="Next Quote">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon">
+              <path d="M5 12h14M12 5l7 7-7 7"></path>
+            </svg>
+            <span class="tooltip">Next</span>
+          </button>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Footer / Branding Area -->
+    <footer class="footer-branding">
+      <div class="logo-wrapper">
+        <img src="assets/icon48.png" alt="PositivePedia" class="footer-logo">
+        <span class="footer-title">PositivePedia</span>
+      </div>
+    </footer>
+    
+    <!-- Floating Settings Toggle Button (Bottom Right) -->
+    <button id="btn-settings" class="floating-settings-btn" title="Settings">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon">
+        <circle cx="12" cy="12" r="3"></circle>
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+      </svg>
+    </button>
+  </main>
+
+  <!-- Slide-out Settings Drawer -->
+  <aside id="settings-drawer" class="settings-drawer">
+    
+    <!-- Drawer Header -->
+    <div class="drawer-header">
+      <h2>Preferences</h2>
+      <button id="btn-close-drawer" class="close-drawer-btn" title="Close Settings">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Drawer Content Scroll Area -->
+    <div class="drawer-content">
+      
+      <!-- Section 1: Appearance & Rotation -->
+      <section class="settings-section">
+        <h3>General Settings</h3>
+        
+        <!-- Time Interval Picker -->
+        <div class="settings-group">
+          <label for="select-interval">Quote Update Interval</label>
+          <div class="select-wrapper">
+            <select id="select-interval">
+              <option value="every_tab">Every New Tab</option>
+              <option value="1_hour">Every 1 Hour</option>
+              <option value="12_hours">Every 12 Hours</option>
+              <option value="24_hours" selected>Every 24 Hours (Default)</option>
+              <option value="7_days">Every 7 Days</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Typography selector -->
+        <div class="settings-group">
+          <label for="select-font">Typography Style</label>
+          <div class="select-wrapper">
+            <select id="select-font">
+              <option value="font-serif" selected>Classic Serif (Elegant)</option>
+              <option value="font-sans">Modern Sans-Serif (Clean)</option>
+              <option value="font-mono">Code Monospace (Minimalist)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Visual Theme selector -->
+        <div class="settings-group">
+          <label for="select-theme">Visual Theme</label>
+          <div class="select-wrapper">
+            <select id="select-theme">
+              <option value="bg-gradient-midnight">Midnight Glow (Deep Blue)</option>
+              <option value="bg-gradient-aurora">Northern Lights (Green/Purple)</option>
+              <option value="bg-gradient-sunset">Sunset Breeze (Orange/Pink)</option>
+              <option value="bg-gradient-pastel">Pastel Calm (Soft Teal/Violet)</option>
+              <option value="bg-gradient-forest">Forest Dawn (Emerald/Gold)</option>
+              <option value="bg-gradient-dark">Dark Minimalist (Pitch Black)</option>
+              <option value="bg-gradient-light">Light Elegance (Soft White)</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Genres Filter -->
+      <section class="settings-section">
+        <div class="section-title-row">
+          <h3>Active Genres</h3>
+          <div class="genre-bulk-actions">
+            <button id="btn-genres-select-all" class="text-btn">Select All</button>
+            <button id="btn-genres-reset" class="text-btn">Reset Defaults</button>
+          </div>
+        </div>
+        
+        <!-- Search bar for genres -->
+        <div class="search-wrapper">
+          <input type="text" id="search-genres" placeholder="Filter categories..." autocomplete="off">
+          <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </div>
+        
+        <!-- Scrollable checkboxes grid -->
+        <div id="genres-grid" class="genres-grid">
+          <!-- Dynamically populated via JS -->
+          <div class="loading-placeholder">Loading categories...</div>
+        </div>
+      </section>
+
+      <!-- Section 3: Saved Favorites -->
+      <section class="settings-section">
+        <h3>My Favorites</h3>
+        <div id="favorites-list" class="favorites-list">
+          <!-- Dynamically populated via JS -->
+          <p class="empty-favorites-message">Save your favorite quotes here by clicking the heart icon.</p>
+        </div>
+      </section>
+      
+    </div>
+  </aside>
+
+  <!-- Toast notification system -->
+  <div id="toast" class="toast-notification">Copied to clipboard!</div>
+
+  <!-- Extension Javascript Logic -->
+  <script src="newtab.js"></script>
+</body>
+</html>
